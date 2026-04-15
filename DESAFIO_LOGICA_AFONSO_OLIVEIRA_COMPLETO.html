@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio_Sprint</title>
+</head>
+<body>
+<script>
+    
+    let DistanciaCasaTrabalho = parseFloat(prompt("Qual a distância percorrida de sua casa até seu trabalho (em km)?").replace(",", "."));
+
+    while (isNaN(DistanciaCasaTrabalho) || DistanciaCasaTrabalho <= 0 ) {
+        alert ("Por favor coloque um valor válido");
+        DistanciaCasaTrabalho = parseFloat(prompt("Qual a distância percorrida de sua casa até seu trabalho (em km)?").replace(",", "."));
+    }  
+
+    let ConsumoMedio = parseFloat(prompt("Qual o consumo médio do veículo (em Km/L)?").replace(",", "."));
+
+    while (isNaN(ConsumoMedio) || ConsumoMedio <= 0 ) {
+        alert ("Por favor coloque um valor válido");
+        ConsumoMedio = parseFloat(prompt("Qual o consumo médio do veículo (em Km/L)?").replace(",", "."));
+    }  
+
+    var consumo_NecessarioLitros;
+    consumo_NecessarioLitros = DistanciaCasaTrabalho / ConsumoMedio;
+     
+    let entradaPostos = prompt("Em quantos postos você pesquisou?");
+    let QuantidadePostos = parseInt(entradaPostos);
+
+    while (
+        isNaN(QuantidadePostos) || 
+        QuantidadePostos <= 0 || 
+        entradaPostos != QuantidadePostos.toString()
+    ) {
+        alert ("Por favor coloque um número inteiro válido");
+
+        entradaPostos = prompt("Em quantos postos você pesquisou?");
+        QuantidadePostos = parseInt(entradaPostos);
+    }  
+    
+    let MenorValor = Infinity;
+    let soma = 0;
+
+    for (let c = 1; c <= QuantidadePostos; c++) {
+
+        let valor = parseFloat(prompt("Digite o valor encontrado (em R$) do posto: " + c).replace(",", "."));
+
+        if (isNaN(valor) || valor < 0) {
+            alert("Valor inválido! Digite novamente.");
+            c--;
+            continue;
+        }
+
+        soma += valor;
+
+        if (valor < MenorValor) {
+            MenorValor = valor;
+        }
+    }
+
+    let media;
+    let GastoDiario;
+
+    media = soma / QuantidadePostos;
+    GastoDiario = 2 * (consumo_NecessarioLitros * MenorValor);
+
+    function Texto(msg) {
+        document.write(msg);
+        Quebra();
+    }
+
+    function Quebra() {
+        document.write("<br>");
+    }
+
+    Texto("O consumo necessário é: " + consumo_NecessarioLitros.toFixed(2));
+    Texto("O menor valor pesquisado é: " + MenorValor.toFixed(2));
+    Texto("A média dos valores pesquisados é: " + media.toFixed(2));
+    Texto("O gastos diário (ida e volta) é: " + GastoDiario.toFixed(2));
+
+</script>
+</body>
+</html>
